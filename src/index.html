@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Portfolio - Arnob</title>
+</head>
+<body>
+
+   
+
+    <!-- Welcome Overlay -->
+    <div id="welcomeOverlay">
+        <div class="welcome-box">
+            <h2>Hey visitor, type your name please!</h2>
+            <input type="text" id="visitorName" placeholder="Your name..." maxlength="30"
+                   autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+            <p class="section-label">Select your avatar:</p>
+            <div class="emoji-picker" id="emojiPicker">
+                <button type="button" class="emoji-btn selected">🚴‍♂️</button>
+                <button type="button" class="emoji-btn">🦊</button>
+                <button type="button" class="emoji-btn">👽</button>
+                <button type="button" class="emoji-btn">🤖</button>
+                <button type="button" class="emoji-btn">👻</button>
+            </div>
+
+            <p class="section-label">Choose your character:</p>
+            <div class="char-picker">
+                <button type="button" class="char-btn selected" data-char="boy">
+                    <span class="char-icon">🧑‍🦱</span>
+                    <span class="char-label">Boy</span>
+                </button>
+                <button type="button" class="char-btn" data-char="girl">
+                    <span class="char-icon">👩‍🦱</span>
+                    <span class="char-label">Girl</span>
+                </button>
+            </div>
+
+            <button id="startExploreBtn">Start Exploring</button>
+        </div>
+    </div>
+
+    <!-- Author Profile — top-left -->
+    <div id="authorProfile" class="glass-panel">
+        <img src="../static/profile.png" alt="Arnob Profile">
+        <div>
+            <span>Md. Al-Amin Mozumder Arnob</span>
+            <small>Portfolio Site</small>
+        </div>
+    </div>
+
+    <canvas class="webgl"></canvas>
+
+    <!-- Speed Meter -->
+    <div id="speedometerTopRight">
+        <span id="speedValue">0</span><span class="unit"> km/h</span>
+    </div>
+
+    <!-- Top-right controls: mute, night mode, torch -->
+    <div id="topRightControls">
+        <button id="muteToggle" aria-label="Toggle Music">🔊 Music</button>
+        <button id="modeToggle" aria-label="Toggle Night Mode">Night Mode</button>
+        <button id="torchToggle" aria-label="Toggle Torch">Toggle Torch</button>
+        <div id="torchAngleControl">
+            <label for="torchAngleSlider">Torch: <span id="torchAngleLabel">0°</span></label>
+            <input type="range" id="torchAngleSlider" min="0" max="70" value="0" step="1">
+        </div>
+    </div>
+
+    <div id="interactionPrompt">Press E / O to interact</div>
+
+    <!-- Info Panel -->
+    <div id="infoPanel" class="hidden" role="dialog" aria-modal="true">
+        <div class="panel-content">
+            <button id="closePanel" aria-label="Close">&#x2715;</button>
+            <h2 id="panelTitle">Section Title</h2>
+            <div id="panelBody"></div>
+        </div>
+    </div>
+
+    <!-- Left-Right Movement Buttons — bottom-left -->
+    <div id="leftRightControls">
+        <button id="btnLeft"  class="move-btn" aria-label="Move Left">&#8592;</button>
+        <button id="btnRight" class="move-btn" aria-label="Move Right">&#8594;</button>
+    </div>
+
+    <!-- Brake Button — bottom-middle -->
+    <div id="brakeButtonContainer">
+        <button id="brakeBtn" class="brake-btn" aria-label="Brake / Interact">O</button>
+    </div>
+
+    <!-- Forward-Backward Movement Buttons — bottom-right -->
+    <div id="forwardBackwardControls">
+        <button id="btnForward"  class="move-btn" aria-label="Move Forward">&#8593;</button>
+        <button id="btnBackward" class="move-btn" aria-label="Move Backward">&#8595;</button>
+    </div>
+
+</body>
+</html>
